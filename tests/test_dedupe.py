@@ -68,3 +68,11 @@ class ReportTest(TempTreeTest):
         report = dedupe.build_report(dedupe.find_duplicates(self.root))
         self.assertEqual(report['group_count'], 1)
         self.assertEqual(report['reclaimable_bytes'], 200)
+
+
+class MainTest(TempTreeTest):
+    def test_missing_directory_returns_two(self):
+        self.assertEqual(dedupe.main([str(self.root / 'missing')]), 2)
+
+    def test_negative_min_bytes_returns_two(self):
+        self.assertEqual(dedupe.main([str(self.root), '--min-bytes', '-1']), 2)
